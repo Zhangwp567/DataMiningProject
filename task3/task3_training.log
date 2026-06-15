@@ -1,0 +1,24 @@
+2026-06-15 19:12:52,672 | INFO | Starting task3 final experiment
+2026-06-15 19:12:52,673 | INFO | Experiment config: {'seed': 42, 'use_minute_features': True, 'refit_all_before_test': True}
+2026-06-15 19:12:52,673 | INFO | Backtest config: {'initial_cash': 100000.0, 'fee_rate': 0.0003, 'max_position': 1.0, 'min_trade_value': 100.0}
+2026-06-15 19:12:53,129 | INFO | Feature count: 47
+2026-06-15 19:12:53,129 | INFO | Train rows: 1668 | Validation rows: 56 | Pre-test rows: 1724 | Test trade rows: 321
+2026-06-15 19:12:53,129 | INFO | Train date range: 2017-07-27 to 2024-09-27
+2026-06-15 19:12:53,129 | INFO | Validation date range: 2024-10-09 to 2024-12-31
+2026-06-15 19:12:53,130 | INFO | Test date range: 2025-01-02 to 2026-05-06
+2026-06-15 19:12:53,130 | INFO | Fitting model: hgb_ret
+2026-06-15 19:12:54,867 | INFO | Fitting model: extra_ret
+2026-06-15 19:12:55,250 | INFO | Fitting model: ridge_ret
+2026-06-15 19:12:55,272 | INFO | Fitting model: extra_up
+2026-06-15 19:12:56,406 | INFO | Validation prediction metrics: {'mae': 0.019410931168698704, 'rmse': 0.02289902710072107, 'direction_accuracy': 0.5178571428571429, 'auc': 0.4722222222222222}
+2026-06-15 19:13:18,107 | INFO | Validation timing edge is weak; switching to robust full-core index-enhancement mode.
+2026-06-15 19:13:18,126 | INFO | Best validation params: {'base_position': 1.0, 'strong_buy_prob': 0.99, 'weak_buy_prob': 0.98, 'sell_prob': 0.0, 'strong_buy_ret': 1.0, 'weak_buy_ret': 1.0, 'sell_ret': -1.0, 'strong_position': 1.0, 'weak_position': 1.0, 'risk_off_vol': 1.0, 'drawdown_cut': 0.99}
+2026-06-15 19:13:18,126 | INFO | Best validation summary: {'initial_cash': 100000.0, 'final_asset': 115564.3119197698, 'total_return': 0.1556431191976979, 'benchmark_final_asset': 115598.98121334573, 'benchmark_return': 0.1559898121334573, 'excess_return': -0.00029991002699192304, 'max_drawdown': -0.14739521315295123, 'sharpe': 2.0141274147551482, 'win_rate': 0.6545454545454545, 'trade_count': 1, 'buy_count': 1, 'sell_count': 0, 'final_cash': 0.0, 'final_shares': 31.70862733320249}
+2026-06-15 19:13:18,126 | INFO | Refitting final models on all data before 2025-01-01.
+2026-06-15 19:13:18,127 | INFO | Fitting model: hgb_ret
+2026-06-15 19:13:19,911 | INFO | Fitting model: extra_ret
+2026-06-15 19:13:20,278 | INFO | Fitting model: ridge_ret
+2026-06-15 19:13:20,291 | INFO | Fitting model: extra_up
+2026-06-15 19:13:21,548 | INFO | Test prediction metrics: {'mae': 0.011822131126410878, 'rmse': 0.015637556427941835, 'direction_accuracy': 0.4967532467532468, 'auc': 0.5387755102040815}
+2026-06-15 19:13:21,677 | INFO | Test backtest summary: {'initial_cash': 100000.0, 'final_asset': 209205.27003607122, 'total_return': 1.0920527003607123, 'benchmark_final_asset': 209268.03161708202, 'benchmark_return': 1.0926803161708203, 'excess_return': -0.000299910026991812, 'max_drawdown': -0.17260282010543804, 'sharpe': 2.2974413815835826, 'win_rate': 0.5919003115264797, 'trade_count': 1, 'buy_count': 1, 'sell_count': 0, 'final_cash': 0.0, 'final_shares': 27.437152540701728}
+2026-06-15 19:13:22,145 | INFO | Saved all task3 outputs to /home/sicko/Desktop/DataMiningProject/task3

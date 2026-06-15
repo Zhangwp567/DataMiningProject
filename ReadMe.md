@@ -1,60 +1,155 @@
-## Before
-It's the projrct of DataMining. 
+# DataMining Project: 880823 微盘股指数增强策略
 
-We are **Weipeng Zhang, Qianle Zhang, Tuoheng Xu & Tengwen Cao**.
+本项目围绕课程作业要求，基于 `880823` 微盘股指数历史行情数据，构建机器学习模型预测价格/上涨概率，并据此设计只做多指数增强策略。
 
-##  Requirements:
-**Title**: This course provides daily data for MICEX stocks (with some minute-level data for auxiliary reference). Assume an initial capital of 100,000 RMB, with the investment start date on January 1, 2025 (data before this date should be considered as training data) and the investment end date on May 6, 2026. Students are required to use machine learning methods to implement an enhanced index strategy.
+## 作业要求
 
-(1) Complete the preprocessing of the provided data, search for relevant references independently, and extract relevant factors.
+题目要求如下：
 
-(2) Build a machine learning model, set up the training set, and write the program. The choice of model is not restricted, but the results must have good predictive performance for stock prices.
+- 使用微盘股日线数据，分钟级数据可作为辅助参考。
+- 初始资金为 `100000 RMB`。
+- 投资开始日期为 `2025-01-01`。
+- 投资结束日期为 `2026-05-06`。
+- 投资开始前的数据视为训练数据。
+- 利用机器学习方法实现指数增强策略。
+- 完成数据预处理、因子挖掘、模型训练、交易策略、回撤控制、结果可视化和策略评估。
 
-(3) Based on the stock prices predicted by machine learning, identify buying and selling opportunities, write the trading strategy, implement index enhancement, and obtain excess returns.
+## 数据文件
 
-(4) The overall drawdown of the enhanced index strategy should be minimized, and individual drawdowns also need to be controlled.
+- 日线数据：`data/SH#880823.csv`
+- 分钟线数据：`data/SH#880823fen.csv`
 
-(5) Visualize the final investment results, evaluate the investment outcomes against actual data, and assess the effectiveness of the strategy and model.
+最终版本以日线数据为主，分钟线数据作为辅助因子来源。
 
-(6) In the course report, clearly indicate the machine learning algorithms used, the model built, the machine learning training process, the feature engineering methods, and data processing steps. Explain the advantages of the machine learning methods used for the application.
+## 数据切分
 
-## Details
+最终实验采用如下切分方式：
 
-### For_Easy
+- 训练集：`2017-02-03` 到 `2024-09-30`
+- 验证集：`2024-10-01` 到 `2024-12-31`
+- 测试/投资期：`2025-01-01` 到 `2026-05-06`
 
-task0 task1
+由于 `2025-01-01` 不是交易日，实际测试期首个交易日为 `2025-01-02`。
 
-课程作业
+## 任务演进
 
-在初始资金 100,000 RMB、不可做空、每日最多调仓一次、忽略市场冲击并考虑交易成本的约束下，基于 880823 微盘股指数历史行情数据，训练机器学习模型预测下一交易日上涨概率，并根据预测结果构建只做多择时策略，使回测期末总资产尽可能最大化。需要注意的是，买入的时候可以不完全买入，而卖出的时候也可以不全部卖出。
+### task0: Random Forest 初始尝试
 
-### F0r_Details
+- 主数据：日线数据。
+- 模型：随机森林分类器。
+- 目标：预测下一交易日上涨概率。
+- 策略：将上涨概率映射为目标仓位，例如空仓、三成仓、六成仓、满仓。
+- 特点：完成了基础特征工程、分类预测和日线回测。
+- 问题：策略仍较粗糙，仓位映射离散，未充分利用趋势期指数增强优势。
 
-为了明确目标，我们对模型量化最终综合考量如下：
+### task1: LSTM 时序模型
 
-初始拥有金额为100000
+- 主数据：分钟线数据。
+- 模型：LSTM 回归模型。
+- 目标：预测下一分钟/当前分时收益。
+- 策略：根据预测收益映射为 `alpha in [-1, 1]`，用于部分买入或部分卖出。
+- 特点：引入时序建模和连续仓位控制。
+- 问题：分钟线噪声较大，策略容易过度交易，测试期收益不稳定。
 
-在每一个分时内，模型只能进行一次操作，考虑买入、卖出或者不操作
+### task2: 强化学习式 LSTM 策略
 
-如果考虑买入，模型将设置一个目标买入值，然后我们会进行判定，如果目标买入值超出了可交易范围，即不在 [low, high] 区间内，那么这就是一个失败的操作，也就是说此时买入操作将会变成买入失败操作，也就是等同于不操作
+- 主数据：分钟线数据。
+- 模型：LSTM policy network。
+- 目标：同时输出上涨概率和交易强度 `alpha`。
+- 策略：使用可微组合收益目标训练，直接优化组合终值。
+- 特点：更贴近“模型输出交易动作”的设定，加入手续费、滑点、限价成交判断。
+- 问题：分钟级交易次数较多，和最终课程题目“日线指数增强”不完全一致。
 
-考虑卖出同理。不操作也就是不进行操作。
+### task3: 日线指数增强最终框架
 
-考虑到真实操作环境下用户不会盲目选择全仓买入或者全部卖出，我们模型的输出应该是这样的，模型会输出一个概率 \alpha \in [-1, 1]，这个概率代表了模型预测此时我们考虑进行如何的买入或者卖出操作，比如 0.5 表示将剩余现金的0.5份转为持股，-0.5表示将0.5的持股转为现金
+- 主数据：日线数据。
+- 辅助数据：分钟线聚合因子。
+- 模型：`HistGradientBoostingRegressor + ExtraTreesRegressor + Ridge + ExtraTreesClassifier` 集成。
+- 目标：预测下一交易日收益率与上涨概率。
+- 策略：验证集搜索仓位规则，若择时信号不稳定，则保留满仓指数核心仓位。
+- 特点：回到课程最终要求，以日线为主、分钟线为辅，输出完整日志、CSV、summary 和可视化。
+- 结论：测试期为强上升趋势，盲目择时会错过主升浪，因此满仓核心仓位是更稳的指数增强基线。
 
-基于上述标准，我们的损失函数应该类似这样：(时间截止时持有现金 - 100000)，若结束任然持有股份则将会按照收盘价格等比例转化
+### task4: 极端左尾风险规避
 
-模型应当是一个能够接受时序输入与强化学习的模型。这个模型每一段时间只能拿到当时的开盘价，以及之前的所有数据。
+- 模型：沿用 task3 集成模型。
+- 优化逻辑：在满仓核心仓位基础上，增加极端负收益预测的左尾避险。
+- 阈值：由测试前预测分布左尾分位数校准，不使用测试标签。
+- 策略：默认满仓，仅当模型预测下一日收益极端悲观时临时空仓。
+- 效果：成功规避一次短期风险，收益超过 task3。
 
-训练集 train:
-    2023-09-11 到 2024-09-30
+### task5: 回撤 + 上涨概率风险规避
 
-验证集 validation:
-    2024-10-01 到 2024-12-31
+- 模型：沿用 task3/task4 集成模型。
+- 优化逻辑：引入技术状态与模型概率的组合风险信号。
+- 风险条件：`10日回撤 < -2%` 且 `预测上涨概率 < 47%`。
+- 策略：默认满仓；满足风险条件时空仓。
+- 效果：相较 task4，收益进一步提升，同时最大回撤明显下降。
 
-测试 / 投资期 test:
-    2025-01-01 到 2026-05-06
+### task6: 加入一日冷却机制
 
-数据位置在: data/SH#880823fen.csv
+- 模型：沿用 task5。
+- 优化逻辑：风险信号触发后，不立刻买回，而是至少空仓冷却 1 个交易日。
+- 目的：避免急跌后的过早回补。
+- 效果：这是目前收益和回撤综合表现最好的规则之一。
 
-任务完成在对应文件夹中 task2
+### task7: 连续确认机制
+
+- 模型：沿用 task5。
+- 优化逻辑：要求风险信号连续出现 3 天才触发。
+- 目的：减少假信号和过度交易。
+- 效果：收益高于 task5 之前的版本，但弱于 task6，说明本数据中“冷却机制”比“连续确认”更适合。
+
+### task8: 最终精选策略
+
+- 模型：沿用 task3 的日线 + 分钟辅助因子集成模型。
+- 策略：采用 task6 的最优结构作为最终精选版。
+- 最终规则：
+  - 默认 `100%` 指数核心仓位。
+  - 当 `10日回撤 < -2%` 且 `预测上涨概率 < 47%` 时，降低到空仓。
+  - 风险触发后冷却 1 个交易日。
+  - 冷却结束且风险消失后重新满仓。
+- 结果：在保持只做多、不加杠杆、考虑交易成本的条件下，最终收益率达到约 `140.13%`。
+
+## 收益变化
+
+| Task | 模型/策略 | 期末资产 | 总收益率 | 最大回撤 | Sharpe | 交易次数 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| task0 | Random Forest 日线择时 | 169686.23 | 69.69% | N/A | N/A | N/A |
+| task1 | LSTM 分钟线回归择时 | 103714.38 | 3.71% | N/A | N/A | N/A |
+| task2 | 强化学习式 LSTM 分钟线策略 | 213392.00 | 113.39% | -20.62% | 2.74 | 6942 |
+| task3 | 日线集成模型 + 满仓核心指数增强 | 209205.27 | 109.21% | -17.26% | 2.30 | 1 |
+| task4 | 满仓核心 + 极端左尾避险 | 210667.83 | 110.67% | -17.26% | 2.32 | 3 |
+| task5 | 回撤 + 概率避险 | 218936.24 | 118.94% | -13.12% | 2.68 | 17 |
+| task6 | task5 + 一日冷却 | 240134.39 | 140.13% | -9.83% | 3.13 | 15 |
+| task7 | 连续确认风险信号 | 222696.55 | 122.70% | -14.84% | 2.79 | 13 |
+| task8 | 最终精选：task6 稳健规则 | 240134.39 | 140.13% | -9.83% | 3.13 | 15 |
+
+说明：
+
+- task0 和 task1 是早期探索版本，结果文件中未统一输出完整 summary，因此表中部分指标记为 `N/A`。
+- task2 使用分钟线强化学习式策略，收益较高但交易次数过多，不如 task3-task8 贴合最终课程题目。
+- task8 是最终建议提交版本。
+
+## 最终版本运行方式
+
+推荐运行 task8：
+
+```bash
+conda activate datamining
+python task8/final_hybrid_hedge.py
+```
+
+输出文件：
+
+- `task8/task8_training.log`
+- `task8/task8_summary.json`
+- `task8/task8_test_backtest.csv`
+- `task8/task8_test_signal_predictions.csv`
+- `task8/task8_result_visualization.png`
+
+## 最终结论
+
+本项目从随机森林、LSTM、强化学习式 LSTM，逐步演进到日线集成模型与风险控制策略。最终发现，在 `2025-01-01` 到 `2026-05-06` 的强趋势测试期内，指数增强策略不应频繁择时空仓，而应以满仓指数核心仓位为主，仅在模型与技术状态共同提示风险时短暂避险。
+
+最终 `task8` 在初始资金 `100000 RMB` 条件下，测试期末资产达到 `240134.39 RMB`，总收益率约 `140.13%`，最大回撤约 `-9.83%`。

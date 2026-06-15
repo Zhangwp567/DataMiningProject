@@ -1,0 +1,13 @@
+2026-06-15 19:20:44,679 | INFO | Starting task4 tail-hedged experiment
+2026-06-15 19:20:44,679 | INFO | Config: {'seed': 42, 'fee_rate': 0.0003, 'tail_quantile': 0.011, 'risk_off_position': 0.0, 'core_position': 1.0, 'min_trade_value': 100.0, 'use_minute_features': True}
+2026-06-15 19:20:45,154 | INFO | Feature count: 47
+2026-06-15 19:20:45,154 | INFO | Train rows: 1668 | Validation rows: 56 | Pre-test rows: 1724 | Test trade rows: 321
+2026-06-15 19:20:45,154 | INFO | Fitting model: hgb_ret
+2026-06-15 19:20:46,993 | INFO | Fitting model: extra_ret
+2026-06-15 19:20:47,365 | INFO | Fitting model: ridge_ret
+2026-06-15 19:20:47,378 | INFO | Fitting model: extra_up
+2026-06-15 19:20:48,957 | INFO | Calibrated tail threshold from pre-test predictions: -0.00980721
+2026-06-15 19:20:48,961 | INFO | Pre-test prediction metrics: {'mae': 0.010018109261887065, 'rmse': 0.013601433181029174, 'direction_accuracy': 0.6931554524361949, 'auc': 0.8111445754043423}
+2026-06-15 19:20:48,965 | INFO | Test prediction metrics: {'mae': 0.011822131126410878, 'rmse': 0.015637556427941835, 'direction_accuracy': 0.4967532467532468, 'auc': 0.5387755102040815}
+2026-06-15 19:20:49,056 | INFO | Task4 test summary: {'initial_cash': 100000.0, 'final_asset': 210667.82587134154, 'total_return': 1.1066782587134156, 'benchmark_final_asset': 209268.03161708202, 'benchmark_return': 1.0926803161708203, 'excess_return_vs_no_fee_benchmark': 0.00668900186733179, 'max_drawdown': -0.17260282010543804, 'sharpe': 2.319180027630725, 'win_rate': 0.5950155763239875, 'trade_count': 3, 'buy_count': 2, 'sell_count': 1, 'risk_off_days': 1, 'final_cash': 0.0, 'final_shares': 27.628965909192335}
+2026-06-15 19:20:49,561 | INFO | Saved all task4 outputs to /home/sicko/Desktop/DataMiningProject/task4

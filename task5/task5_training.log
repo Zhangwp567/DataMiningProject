@@ -1,0 +1,12 @@
+2026-06-15 19:27:50,845 | INFO | Starting task5 experiment
+2026-06-15 19:27:50,845 | INFO | Config: {'task_name': 'task5', 'seed': 42, 'fee_rate': 0.0003, 'use_minute_features': True, 'core_position': 1.0, 'risk_off_position': 0.0, 'min_trade_value': 100.0, 'drawdown_col': 'dd10', 'drawdown_threshold': -0.02, 'prob_threshold': 0.47, 'cooldown_days': 0, 'confirm_days': 1, 'tail_quantile': None, 'ret_threshold': None}
+2026-06-15 19:27:51,307 | INFO | Feature count: 47 | Train rows: 1668 | Validation rows: 56 | Pre-test rows: 1724 | Test trade rows: 321
+2026-06-15 19:27:51,308 | INFO | Fitting model: hgb_ret
+2026-06-15 19:27:53,204 | INFO | Fitting model: extra_ret
+2026-06-15 19:27:53,587 | INFO | Fitting model: ridge_ret
+2026-06-15 19:27:53,603 | INFO | Fitting model: extra_up
+2026-06-15 19:27:54,975 | INFO | Return threshold: None
+2026-06-15 19:27:54,980 | INFO | Pre-test prediction metrics: {'mae': 0.010018109261887065, 'rmse': 0.013601433181029174, 'direction_accuracy': 0.6931554524361949, 'auc': 0.8111445754043423}
+2026-06-15 19:27:54,983 | INFO | Test prediction metrics: {'mae': 0.011822131126410878, 'rmse': 0.015637556427941835, 'direction_accuracy': 0.4967532467532468, 'auc': 0.5387755102040815}
+2026-06-15 19:27:55,074 | INFO | task5 test summary: {'initial_cash': 100000.0, 'final_asset': 218936.24268725913, 'total_return': 1.1893624268725915, 'benchmark_final_asset': 209268.03161708202, 'benchmark_return': 1.0926803161708203, 'excess_return_vs_no_fee_benchmark': 0.046200133844943814, 'max_drawdown': -0.13121462620500635, 'sharpe': 2.675384853846448, 'win_rate': 0.5887850467289719, 'trade_count': 17, 'buy_count': 9, 'sell_count': 8, 'risk_off_days': 11, 'final_cash': 0.0, 'final_shares': 28.713364086204407}
+2026-06-15 19:27:55,590 | INFO | Saved all task5 outputs to /home/sicko/Desktop/DataMiningProject/task5
