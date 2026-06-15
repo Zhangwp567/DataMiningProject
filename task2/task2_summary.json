@@ -1,0 +1,117 @@
+{
+  "train": {
+    "initial_cash": 100000.0,
+    "final_value": 129927.04295043729,
+    "total_return": 0.2992704295043729,
+    "annual_return": 0.2834830974893283,
+    "max_drawdown": -0.405364588966699,
+    "sharpe": 1.0038917830139857,
+    "trade_count": 5639,
+    "buy_count": 5361,
+    "sell_count": 278,
+    "failed_buy_count": 6084,
+    "failed_sell_count": 206,
+    "no_op_count": 256,
+    "buy_hold_return": 0.08317907986403239,
+    "final_cash": 3.184998959615587e-33,
+    "final_shares": 40.36944583586425,
+    "final_position_value": 129927.04295043729
+  },
+  "validation": {
+    "initial_cash": 100000.0,
+    "final_value": 108516.26261146356,
+    "total_return": 0.08516262611463565,
+    "annual_return": 0.38778559459443795,
+    "max_drawdown": -0.13660048240434586,
+    "sharpe": 1.2746804931397566,
+    "trade_count": 1496,
+    "buy_count": 1420,
+    "sell_count": 76,
+    "failed_buy_count": 1271,
+    "failed_sell_count": 50,
+    "no_op_count": 80,
+    "buy_hold_return": 0.08107057895267644,
+    "final_cash": 1519.222304075564,
+    "final_shares": 29.35793257020389,
+    "final_position_value": 106997.040307388
+  },
+  "test": {
+    "initial_cash": 100000.0,
+    "final_value": 213392.00010570372,
+    "total_return": 1.133920001057037,
+    "annual_return": 0.772824512001451,
+    "max_drawdown": -0.20617200457874107,
+    "sharpe": 2.7409890677118205,
+    "trade_count": 6942,
+    "buy_count": 6816,
+    "sell_count": 126,
+    "failed_buy_count": 7999,
+    "failed_sell_count": 118,
+    "no_op_count": 318,
+    "buy_hold_return": 1.0757941218107177,
+    "final_cash": 1.6466788389621858e-48,
+    "final_shares": 27.986239815355198,
+    "final_position_value": 213392.00010570372
+  },
+  "feature_cols": [
+    "open_return",
+    "open_gap",
+    "minute_sin",
+    "minute_cos",
+    "day_sin",
+    "day_cos",
+    "prev_return",
+    "prev_range",
+    "prev_body",
+    "prev_upper_shadow",
+    "prev_lower_shadow",
+    "prev_volume_change",
+    "prev_amount_change",
+    "ret_3_mean",
+    "ret_6_mean",
+    "ret_12_mean",
+    "ret_24_mean",
+    "range_6_mean",
+    "range_12_mean",
+    "volume_6_z",
+    "amount_6_z"
+  ],
+  "train_config": {
+    "seq_len": 32,
+    "hidden_size": 64,
+    "num_layers": 2,
+    "dropout": 0.2,
+    "epochs": 3,
+    "lr": 0.001,
+    "weight_decay": 1e-05,
+    "bce_weight": 0.15,
+    "drawdown_weight": 0.2,
+    "turnover_weight": 0.02,
+    "patience": 14,
+    "seed": 42
+  },
+  "backtest_config": {
+    "initial_cash": 100000.0,
+    "fee_rate": 0.0003,
+    "slippage_rate": 0.0001,
+    "buy_limit_offset": 0.0005,
+    "sell_limit_offset": 0.0005,
+    "min_trade_alpha": 0.03,
+    "annual_periods": 11616
+  },
+  "date_split": {
+    "train": [
+      "2023-09-11",
+      "2024-09-30"
+    ],
+    "validation": [
+      "2024-10-01",
+      "2024-12-31"
+    ],
+    "test": [
+      "2025-01-01",
+      "2026-05-06"
+    ]
+  },
+  "model_path": "/home/sicko/Desktop/DataMiningProject/task2/task2_lstm_policy.pth"
+}
